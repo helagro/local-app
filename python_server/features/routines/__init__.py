@@ -37,9 +37,12 @@ def _on_night() -> None:
     if temp is not None:
         a(f"{TEMP_NIGHT} {temp} s #u")
 
-    light = read_light(max=MAX_NIGHT_LIGHT)
-    if light is not None:
-        a(f"{LIGHT_NIGHT} {light} s #u", )
+    # Track light
+    config = get_cached()
+    if config and config.sensor.trackLight:
+        light = read_light(max=MAX_NIGHT_LIGHT)
+        if light is not None:
+            a(f"{LIGHT_NIGHT} {light} s #u", )
 
 
 def _on_before_wake() -> None:
@@ -59,10 +62,13 @@ def _on_day() -> None:
     log("routine - day")
     if should_skip_tracking(use_cache=True): return
 
-    read_avg_light(lambda x: a(f"{LIGHT_DAWN} {x} s #u"))
-    ir = read_ir()
-    if ir is not None:
-        a(f"{IR_DAWN} {ir} s #u")
+    # Track light and IR
+    config = get_cached()
+    if config and config.sensor.trackLight:
+        read_avg_light(lambda x: a(f"{LIGHT_DAWN} {x} s #u"))
+        ir = read_ir()
+        if ir is not None:
+            a(f"{IR_DAWN} {ir} s #u")
 
 
 def _on_do_reduce_temp() -> None:
@@ -122,8 +128,11 @@ def _on_full_detach() -> None:
     _detach_led.off()
     _eve_led.on()
 
-    callback = lambda x: a(f"{LIGHT_EVE} {x} s  #u")
-    Thread(target=read_avg_light, args=(callback, )).start()
+    # Track light
+    config = get_cached()
+    if config and config.sensor.trackLight:
+        callback = lambda x: a(f"{LIGHT_EVE} {x} s  #u")
+        Thread(target=read_avg_light, args=(callback, )).start()
 
 
 def _on_bedtime():

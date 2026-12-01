@@ -30,6 +30,7 @@ class HomeConfig:
 class SensorConfig:
     doTrack: bool
     trackVoc: bool
+    trackLight: bool
     
     reduceHeatThreshold: float
     tempCompensation: float

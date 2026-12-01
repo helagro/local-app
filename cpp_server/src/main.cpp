@@ -42,7 +42,7 @@ std::chrono::minutes get_sync_rate(JsonConfig &config) {
   const u_short current_hour = tm_ptr->tm_hour;
   const bool is_night = current_hour > 22 || current_hour < 7;
 
-  return std::chrono::minutes(is_night ? sync_rate_mins * 2 : sync_rate_mins);
+  return std::chrono::minutes(is_night ? sync_rate_mins * 3 : sync_rate_mins);
 }
 } // namespace
 
