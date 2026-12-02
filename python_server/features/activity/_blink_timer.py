@@ -13,7 +13,7 @@ _thread = None
 
 
 def start_blink_timer(blink_frequency=None):
-    log("Starting blink timer routine.")
+    log({"blink_timer": "starting"})
     global _should_run, _thread
     _should_run = True
 
@@ -23,7 +23,7 @@ def start_blink_timer(blink_frequency=None):
 
 
 def stop_blink_timer():
-    log("Stopping blink timer routine.")
+    log({"blink_timer": "stopping"})
     global _should_run
     _should_run = False
 
@@ -34,7 +34,7 @@ def stop_blink_timer():
 def _blink_timer(alert_frequency=None):
     config = get_cached()
     if not config:
-        log("No config found, skipping blink timer routine.")
+        log({"blink_timer": "failed", "reason": "no_config"})
         return
 
     alert_frequency = alert_frequency or config.alertFrequency
@@ -43,7 +43,7 @@ def _blink_timer(alert_frequency=None):
         time.sleep(alert_frequency * 60)
         res = _run_scheduled_alert(config)
         if not res:
-            log("Scheduled alert did not run, stopping blink timer routine.")
+            log({"blink_timer": "stopping", "reason": "scheduled_alert_failed"})
             get_lamp('yellow').off()
             break
 
@@ -54,7 +54,7 @@ def _run_scheduled_alert(config):
 
     do_blink_timer = config.doBlinkTimer
     if not do_blink_timer:
-        log(f"Blink timer is {do_blink_timer} in config.")
+        log({"blink_timer": "failed", "reason": "blink_timer_disabled"})
         return False
 
     pause_delay = config.pauseDelay
@@ -64,22 +64,22 @@ def _run_scheduled_alert(config):
 def _alert(duration):
     config = get_cached()
     if not config:
-        log("No config found, skipping alert.")
+        log({"blink_timer": "failed", "reason": "no_config"})
         return False
 
     alert_lamp = config.alertLamp
     if not alert_lamp:
-        log("No alert lamp configured, skipping alert.")
+        log({"blink_timer": "failed", "reason": "no_alert_lamp_configured"})
         return False
 
     cur_hour = datetime.now().hour
     if cur_hour >= 23 or cur_hour <= 4:
-        log("Current time is outside of alert hours, skipping alert.")
+        log({"blink_timer": "ignored", "reason": "outside_alert_hours"})
         return False
 
     device = get_device(alert_lamp)
     if not device:
-        log(f"Alert lamp {alert_lamp} not found, skipping alert.")
+        log({"blink_timer": "failed", "lamp": alert_lamp, "reason": "lamp_not_found"})
         return False
 
     device.toggle_individually()
@@ -90,5 +90,5 @@ def _alert(duration):
     end_time = time.time()
     device.toggle_individually()
 
-    log(f"blink timer: {duration} alert ran for {end_time - start_time:.2f} seconds")
+    log({"blink_timer": "ran", "duration_expected": duration, "duration_actual": round(end_time - start_time, 2)})
     return True

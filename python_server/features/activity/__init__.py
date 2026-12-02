@@ -33,7 +33,7 @@ def start_activity(track=True, blink_frequency=None, blocking=True):
     global _running, _break_thread, _blocking
     _blocking = blocking
     _running = True
-    log("Started study timer. Blocking: %s Frequency: %s" % (blocking, blink_frequency))
+    log({"activity": "started", "blocking": blocking, "frequency": blink_frequency})
 
     if _break_thread:
         _break_lamp.off()

@@ -109,7 +109,7 @@ def before_request_func():
     params = request.args.to_dict()
 
     if params:
-        log(f"REQ TO {request.path} FROM {ip} WITH PARAMS {params}")
+        log({"description": "request received", "request_path": request.path, "ip": ip, "params": params})
     else:
         log(f"REQ TO {request.path} FROM {ip}")
 
