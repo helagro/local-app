@@ -55,3 +55,4 @@ nohup.out
 build/
 .env
 *.sock
+*.env

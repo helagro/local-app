@@ -54,7 +54,7 @@ def stop_activity(track=True):
     global _running, _blocking
     _running = False
     _blocking = False
-    log("Stopped timer")
+    log({"activity": "stopping", "track": track})
 
     _work_lamp.off()
     _break_lamp.off()

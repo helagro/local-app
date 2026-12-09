@@ -4,7 +4,7 @@ from log import log
 from server._files import HOSTED_FOLDER_PATH
 
 # Source and destination
-folder_a = "/media/pi/tb-hdd/public"
+folder_a = "/origin"
 
 
 def sync_folders():

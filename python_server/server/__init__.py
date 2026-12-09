@@ -25,7 +25,6 @@ app.register_blueprint(actions_bp)
 # ================================== ROUTES ================================== #
 # Please note that all routes accept GET requests due to convenience, despite the many reasons against it
 
-
 @app.route('/')
 def all():
     return jsonify({

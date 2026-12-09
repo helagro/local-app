@@ -30,6 +30,8 @@ class Routine:
     def _execute(self) -> None:
         global last_routine
 
+        log({"routine": "executing", "name": self.name})
+
         self._function()
         last_routine = self.name
 
@@ -43,11 +45,11 @@ class SyncedRoutine(Routine):
     def update(self) -> None:
         new_time = get_routine_time(self.name)
         if not new_time:
-            log(f"Routine {self.name} could not be fetched")
+            log({"routine": "failed", "name": self.name, "reason": "could_not_be_fetched"})
             return
 
         if new_time != self.time:
-            log(f"Updating routine {self.name} to {new_time}...")
+            log({"routine": "updating", "name": self.name, "time_new": new_time})
             self.time = new_time
             schedule.cancel_job(self.job)
             self.job = schedule.every().day.at(self.time).do(self._function)
