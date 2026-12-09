@@ -107,8 +107,9 @@ services:
     volumes:
       - /var/run/dbus:/var/run/dbus # Required for BlueZ communication
       - /media/pi/:/shares/data
+    env_file:
+      - ./config/samba.env
     environment:
-      ACCOUNT_smbuser: ${SAMBA_PASSWORD}
       UID_smbuser: 1000
       SAMBA_VOLUME_CONFIG_shared: >
         [shared];
