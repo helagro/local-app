@@ -1,5 +1,6 @@
 from dataclasses import dataclass
 import interfaces.home._api as api
+import time
 
 
 @dataclass
@@ -29,10 +30,12 @@ class Group:
     def turn_on(self):
         for id in self.device_ids:
             api.switch(id, 'on')
+            time.sleep(0.1)  
 
     def turn_off(self):
         for id in self.device_ids:
             api.switch(id, 'off')
+            time.sleep(0.1)  
 
     def toggle(self):
         is_on = self.is_some_on()
@@ -45,6 +48,7 @@ class Group:
     def toggle_individually(self):
         for id in self.device_ids:
             api.switch(id, 'toggle')
+            time.sleep(0.1)  
 
     # complex actions ------------------------------------------------------------ #
 

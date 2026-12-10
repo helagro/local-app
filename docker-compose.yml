@@ -110,7 +110,7 @@ services:
     env_file:
       - ./config/samba.env
     environment:
-      UID_smbuser: 1000
+      UID_smbuser: 1000 # User is still "smbuser"
       SAMBA_VOLUME_CONFIG_shared: >
         [shared];
         path = /shares/data;
