@@ -1,4 +1,5 @@
 import os
+from urllib import request
 from flask import send_from_directory, abort, Blueprint, redirect, url_for, jsonify
 from random import choice
 from log import log
@@ -8,28 +9,25 @@ HOSTED_FOLDER_PATH = '/hosted'
 bp = Blueprint('files', __name__)
 
 
-@bp.route('/sync')
-def sync_files():
-    from features.file_sync import sync_folders
-    sync_folders()
-    return jsonify({"status": "Sync initiated"})
-
-
-@bp.route('/rand-path/<path:filename>')
-def random_path(filename):
-    rand_path = get_random_file_url(filename)
-    rand_url = url_for('files.files', filename=rand_path, _external=True)
-    return rand_url
-
-
-@bp.route('/rand/<path:filename>')
-def random_file(filename):
-    return redirect(url_for('files.files', filename=get_random_file_url(filename)))
-
-
 @bp.route("/", defaults={"filename": ""}, strict_slashes=False)
 @bp.route('/<path:filename>')
 def files(filename):
+    action = request.args.get('action', default=None)
+
+    if action == 'rand':
+        return redirect(url_for('files.files', filename=get_random_file_url(filename)))
+
+    elif action == 'rand-path':
+        return random_path(filename)
+
+    elif action == 'sync':
+        return sync_files()
+
+    elif action != None:
+        abort(400, description="Invalid action parameter")
+
+    # normal file serving -------------------------------------------------------- #
+    
     if os.path.isdir(HOSTED_FOLDER_PATH):
         full_path = os.path.realpath(os.path.join(HOSTED_FOLDER_PATH, filename))
         is_host_path = full_path == os.path.realpath(HOSTED_FOLDER_PATH)
@@ -53,6 +51,17 @@ def files(filename):
     else:
         abort(404, description="Host folder not found")
 
+
+def random_path(filename):
+    rand_path = get_random_file_url(filename)
+    rand_url = url_for('files.files', filename=rand_path, _external=True)
+    return jsonify({"rand_path": rand_url})
+
+
+def sync_files():
+    from features.file_sync import sync_folders
+    sync_folders()
+    return jsonify({"status": "Sync initiated"})
 
 # ================================== HELPERS ================================= #
 

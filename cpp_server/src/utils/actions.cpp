@@ -6,7 +6,7 @@
 #include <string>
 
 std::string run_command(std::string command) {
-  std::string response = "No response recorded";
+  std::string response = "<No response recorded>";
 
   if (command.empty()) {
     throw std::runtime_error("Command is empty");
@@ -15,6 +15,7 @@ std::string run_command(std::string command) {
   if (command.length() > 2 && command[0] == '+') {
     std::replace(command.begin(), command.end(), ':', '#');
 
+    response = "<Socket responses are not implemented>";
     python_server_socket("ADD " + command.substr(1));
   } else {
     std::replace(command.begin(), command.end(), ' ', '/');

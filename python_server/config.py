@@ -36,6 +36,18 @@ class SensorConfig:
     tempCompensation: float
     externalTempCompensation: float
 
+# server app path ---------------------------------------------------------- #
+
+ServerAppPaths = Literal['routines', 'notesSync', 'isAway', 'add']
+
+@dataclass
+class ServerAppPath:
+    routines: str
+    notesSync: str
+    notesComplete: str
+    isAway: str
+    add: str
+
 # base config ---------------------------------------------------------------- #
 
 @dataclass
@@ -50,6 +62,7 @@ class Config:
 
     isSummerWeather: bool
 
+    serverAppPath: ServerAppPath
     home: HomeConfig
     sensor: SensorConfig
 
@@ -84,7 +97,9 @@ def sync_config() -> None | Config:
             maxBreakMin=data.get("maxBreakMin", 0),
             kill=data.get("kill", False),
             isSummerWeather=data.get("isSummerWeather", False),
-
+            serverAppPath=ServerAppPath(
+                **data.get("serverAppPath", {})
+            ),
             home=HomeConfig(
                 **data.get("home", {})
             ),

@@ -5,6 +5,8 @@ import requests
 from features.activity import stop_activity
 from log import get_file_path, log
 from config import get_cached, sync_config
+from config import Config
+from python_server.config import ServerAppPaths
 
 # ============================== TRACKING VALUES ============================= #
 
@@ -25,8 +27,6 @@ TEMP_EARLY = 'temp_early_indoor'
 _TOOLS_URL = os.getenv("TOOLS_URL")
 if not _TOOLS_URL:
     raise ValueError("TOOLS_URL environment variable is not set")
-_ROUTINE_ENDPOINT = f"{_TOOLS_URL}/routines"
-_NOTE_SYNC_CHANGES_ENDPOINT = f"{_TOOLS_URL}/note-sync/changes"
 
 _AUTH_TOKEN = os.getenv("A75H")
 if not _AUTH_TOKEN:
@@ -40,7 +40,7 @@ def get_note_sync_changes() -> list[list[str]] | None:
 
     try:
         response = requests.get(
-            f"{_NOTE_SYNC_CHANGES_ENDPOINT}",
+            get_path(ServerAppPaths.notesSync),
             headers=headers,
         )
         response.raise_for_status()
@@ -57,7 +57,7 @@ def get_routines() -> dict | None:
 
     try:
         response = requests.get(
-            f"{_ROUTINE_ENDPOINT}",
+            get_path(ServerAppPaths.routines),
             params=params,
             headers=headers,
         )
@@ -90,7 +90,7 @@ def is_away() -> bool:
 
     try:
         response = requests.get(
-            f"{_TOOLS_URL}/is/away",
+            get_path(ServerAppPaths.isAway),
             headers=headers,
         )
         response.raise_for_status()
@@ -114,7 +114,21 @@ def get_last_is_away() -> bool:
         return last_is_away
 
 
-# ================================== POSTING ================================= #
+# ================================== HELPERS ================================= #
+
+
+def get_path(endpoint: ServerAppPaths):
+    config: Config | None = get_cached()
+    if not config:
+        log("No config available to get server app path")
+        return None
+
+    path_prefix = config.serverAppPath.get(endpoint, None)
+    if not path_prefix:
+        log(f"No path found for endpoint '{endpoint}' in server app config")
+        return None
+
+    return f"{_TOOLS_URL}/{path_prefix}"
 
 
 def log_to_server(content: str):
@@ -138,7 +152,7 @@ def a(content: str, do_exec=True) -> None:
     body = {"content": content, "origin": "local-app", "platform": platform.system()}
 
     try:
-        response = requests.post(f"{_TOOLS_URL}/td-app", headers=headers, json=body)
+        response = requests.post(get_path(ServerAppPaths.add), headers=headers, json=body)
         response.raise_for_status()
         log(f"Added to server-app: {content}")
     except requests.exceptions.RequestException as e:
@@ -150,7 +164,7 @@ def complete(id: str) -> None:
     body = {"id": id}
 
     try:
-        response = requests.post(f"{_TOOLS_URL}/note-sync/complete", headers=headers, json=body)
+        response = requests.post(get_path(ServerAppPaths.complete), headers=headers, json=body)
         response.raise_for_status()
         log(f"/changes/complete - completed id: {id}")
     except requests.exceptions.RequestException as e:
