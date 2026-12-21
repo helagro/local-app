@@ -70,6 +70,14 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v3
 
+      - name: Check Python syntax
+        run: python -m compileall -q python_server
+
+      - name: Check Python imports and lint
+        run: |
+          pip install ruff
+          ruff check python_server --select E4,F821,F822,F811
+
       - name: Set up Docker Buildx
         uses: docker/setup-buildx-action@v2
 

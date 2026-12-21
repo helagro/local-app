@@ -5,7 +5,6 @@ import server
 import threading
 from features.routines import run_schedule
 from log import log
-import threading
 
 ran_once = False
 

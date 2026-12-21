@@ -3,6 +3,7 @@ import requests
 from log import log
 from dataclasses import dataclass, field
 from typing import Dict, List, TypedDict, Literal
+from enum import Enum
 
 # home config ----------------------------------------------------------------------- #
 
@@ -38,7 +39,12 @@ class SensorConfig:
 
 # server app path ---------------------------------------------------------- #
 
-ServerAppPaths = Literal['routines', 'notesSync', 'isAway', 'add']
+class ServerAppPaths(Enum):
+    routines = 'routines'
+    notesSync = 'notesSync'
+    notesComplete = 'notesComplete'
+    isAway = 'isAway'
+    add = 'add'
 
 @dataclass
 class ServerAppPath:

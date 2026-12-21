@@ -6,7 +6,7 @@ from features.activity import stop_activity
 from log import get_file_path, log
 from config import get_cached, sync_config
 from config import Config
-from python_server.config import ServerAppPaths
+from config import ServerAppPaths
 
 # ============================== TRACKING VALUES ============================= #
 
@@ -123,9 +123,13 @@ def get_path(endpoint: ServerAppPaths):
         log("No config available to get server app path")
         return None
 
-    path_prefix = config.serverAppPath.get(endpoint, None)
+    if not config.serverAppPath:
+        log("No server app path configuration found")
+        return None
+    
+    path_prefix = getattr(config.serverAppPath, endpoint.value, None)
     if not path_prefix:
-        log(f"No path found for endpoint '{endpoint}' in server app config")
+        log(f"No path found for endpoint '{endpoint.value}' in server app config")
         return None
 
     return f"{_TOOLS_URL}/{path_prefix}"

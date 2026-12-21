@@ -56,8 +56,8 @@ def quit():
 
 @app.route('/sync', methods=['GET', 'POST'])
 def sync():
-    is_away()
     sync_config()
+    is_away()
     update_routines()
     return "ok"
 

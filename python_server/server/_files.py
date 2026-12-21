@@ -1,6 +1,5 @@
 import os
-from urllib import request
-from flask import send_from_directory, abort, Blueprint, redirect, url_for, jsonify
+from flask import send_from_directory, abort, Blueprint, redirect, url_for, jsonify, request
 from random import choice
 from log import log
 
@@ -41,7 +40,7 @@ def files(filename):
                 "path":
                 filename,
                 "rand":
-                url_for('files.random_file', filename=filename, _external=True),
+                f"{filename}?action=rand",
                 "contents": [{
                     f: url_for('files.files', filename=os.path.join(filename, f), _external=True)
                 } for f in contents]
