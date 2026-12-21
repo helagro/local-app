@@ -38,7 +38,7 @@ class SensorConfig:
 
 # server app path ---------------------------------------------------------- #
 
-ServerAppPaths = Literal['routines', 'notesSync', 'isAway', 'add']
+ServerAppPaths = {'routines': 'routines', 'notesSync': 'notesSync', 'isAway': 'isAway', 'add': 'add'}
 
 @dataclass
 class ServerAppPath:

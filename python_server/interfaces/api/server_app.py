@@ -6,7 +6,7 @@ from features.activity import stop_activity
 from log import get_file_path, log
 from config import get_cached, sync_config
 from config import Config
-from python_server.config import ServerAppPaths
+from config import ServerAppPaths
 
 # ============================== TRACKING VALUES ============================= #
 
