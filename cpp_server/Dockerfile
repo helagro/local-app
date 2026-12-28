@@ -17,7 +17,7 @@ RUN cmake --build build
 
 # =============================== STAGE 2 - RUN ============================== #
 
-FROM node:26-trixie
+FROM node:26-trixie-slim
 ENV TZ=Europe/Stockholm
 
 RUN date -Iseconds > /build_time.txt

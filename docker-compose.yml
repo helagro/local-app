@@ -60,6 +60,8 @@ services:
     container_name: homeassistant
     image: ghcr.io/home-assistant/home-assistant:stable
     network_mode: host
+    labels:
+      - "com.centurylinklabs.watchtower.enable=false"
     volumes:
       - ./config/homeassistant:/config
       - /etc/localtime:/etc/localtime:ro

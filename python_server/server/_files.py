@@ -37,10 +37,12 @@ def files(filename):
         if os.path.isdir(full_path):
             contents = [f for f in os.listdir(full_path) if not f.startswith('.')]
             return jsonify({
-                "path":
-                filename,
-                "rand":
-                f"{filename}?action=rand",
+                "paths": {
+                    "current": filename,
+                    "rand": f"{filename}?action=rand",
+                    "rand-path": f"{filename}?action=rand-path",
+                },
+                "count": len(contents),
                 "contents": [{
                     f: url_for('files.files', filename=os.path.join(filename, f), _external=True)
                 } for f in contents]
