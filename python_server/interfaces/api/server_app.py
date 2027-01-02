@@ -1,6 +1,5 @@
 import os
 import platform
-import subprocess
 import requests
 from features.activity import stop_activity
 from log import get_file_path, log
@@ -165,13 +164,13 @@ def a(content: str, do_exec=True) -> None:
 
 def complete(id: str) -> None:
     headers = {"Authorization": f"Bearer {_AUTH_TOKEN}"}
-    body = {"id": id}
+    body = {"id": id, "origin": "local-app", "platform": platform.system()}
 
     try:
         response = requests.post(get_path(ServerAppPaths.complete), headers=headers, json=body)
         response.raise_for_status()
         log(f"/changes/complete - completed id: {id}")
-    except requests.exceptions.RequestException as e:
+    except Exception as e:
         log_to_server(f"/changes/complete - failed to complete change: {e}")
 
 

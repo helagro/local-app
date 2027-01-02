@@ -3,8 +3,7 @@ import os
 import struct
 from pathlib import Path
 import log
-from interfaces.api.server_app import complete
-from interfaces.api.server_app import a
+from interfaces.api.server_app import complete, a
 
 SOCKET_FOLDER = "/tmp/local_app"
 SOCKET_PATH = f"{SOCKET_FOLDER}/local_app.sock"
