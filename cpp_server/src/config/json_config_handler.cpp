@@ -78,6 +78,7 @@ void from_json(const json &j, JsonConfig &config) {
   j.at("feature_toggle").at("scheduled_commands").get_to(config.feature_toggle.scheduled_commands);
   j.at("feature_toggle").at("content_filter").get_to(config.feature_toggle.content_filter);
   j.at("feature_toggle").at("file_shell").get_to(config.feature_toggle.file_shell);
+  j.at("feature_toggle").at("note_sync").get_to(config.feature_toggle.note_sync);
 
   j.at("vault_path").at("trimmable_logs").get_to(config.vault_path.trimmable_logs);
   j.at("vault_path").at("sortable_notes").get_to(config.vault_path.sortable_notes);

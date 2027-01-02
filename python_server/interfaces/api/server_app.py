@@ -40,7 +40,7 @@ def get_note_sync_changes() -> list[list[str]] | None:
 
     try:
         response = requests.get(
-            get_path(ServerAppPaths.notesSync),
+            get_path(ServerAppPaths.notesSync), 
             headers=headers,
         )
         response.raise_for_status()

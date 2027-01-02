@@ -9,6 +9,7 @@ struct JsonConfig {
     bool scheduled_sync;
     bool sync_logs;
     bool file_shell;
+    bool note_sync;
     bool log_trimmer;
     bool content_sorter;
     bool scheduled_commands;

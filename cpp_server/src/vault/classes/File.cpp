@@ -5,7 +5,7 @@
 
 File::File(const path file_path) : file_path(file_path) {}
 
-std::string File::get_path() { return file_path; }
+std::string File::get_path() const { return file_path.string(); }
 
 std::optional<std::string> File::read() {
   std::ifstream file(file_path);
@@ -30,4 +30,14 @@ const bool File::write(std::string content) const {
   }
   file << content;
   return true;
+}
+
+const bool File::append(std::string content) const {
+  std::ofstream file(file_path, std::ios::app);
+  if (!file) {
+    return false;
+  }
+
+  file << content;
+  return static_cast<bool>(file);
 }

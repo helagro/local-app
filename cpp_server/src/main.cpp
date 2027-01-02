@@ -6,6 +6,7 @@
 #include "features/content_sorter/content_sorter.hpp"
 #include "features/file_shell/file_shell.hpp"
 #include "features/log_trimmer/log_trimmer.hpp"
+#include "features/note_sync/note_sync.hpp"
 #include "features/scheduled/scheduled.hpp"
 #include "features/status/status.hpp"
 #include "server/server.h"
@@ -77,6 +78,10 @@ int main() {
 
       if (config.feature_toggle.file_shell) {
         run_file_shell();
+      }
+
+      if (config.feature_toggle.note_sync) {
+        sync_note_changes();
       }
 
       if (config.feature_toggle.log_trimmer) {
