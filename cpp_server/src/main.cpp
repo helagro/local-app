@@ -75,13 +75,12 @@ int main() {
     sync_vault();
 
     if (config.feature_toggle.scheduled_sync) {
+      if (config.feature_toggle.note_sync) {
+        sync_note_changes();
+      }
 
       if (config.feature_toggle.file_shell) {
         run_file_shell();
-      }
-
-      if (config.feature_toggle.note_sync) {
-        sync_note_changes();
       }
 
       if (config.feature_toggle.log_trimmer) {
