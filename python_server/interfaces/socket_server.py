@@ -73,5 +73,7 @@ def _handle_message(message: str):
     elif message.startswith("ADD "):
         # Remove "ADD " prefix
         a(message[4:])
+    elif message.startswith("TEST"):
+        log.log("Received test message")
     else:
         log.log("Unknown message type: " + message)

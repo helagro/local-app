@@ -68,3 +68,8 @@ bool python_server_socket(std::string message) {
   app_log("Socket message sent: " + message + " (length: " + std::to_string(message_length) + ")");
   return true;
 }
+
+bool is_socket_working() {
+  const std::string test_message = "TEST";
+  return python_server_socket(test_message);
+}

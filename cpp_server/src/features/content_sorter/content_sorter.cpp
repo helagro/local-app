@@ -15,6 +15,25 @@ struct InboxItem {
   Priority priority;
 };
 
+std::string collapse_spaces(const std::string &text) {
+  std::string result;
+  result.reserve(text.size());
+  
+  bool previous_was_space = false;
+  for (const char ch : text) {
+    if (ch == ' ') {
+      if (!previous_was_space) {
+        result.push_back(ch);
+      }
+      previous_was_space = true;
+    } else {
+      result.push_back(ch);
+      previous_was_space = false;
+    }
+  }
+  return result;
+}
+
 bool get_destinations(size_t &high_end, size_t &medium_end, size_t &low_end, std::string &note_str) {
   const size_t high_start = note_str.find("## High\n");
   if (high_start == std::string::npos) {
@@ -112,15 +131,17 @@ void sort_note(File note) {
     std::string item_tmp2;
     std::remove_copy(item_tmp.begin(), item_tmp.end(), std::back_inserter(item_tmp2), '=');
 
+    const std::string normalized_item = collapse_spaces(item_tmp2);
+
     switch (item.priority) {
     case Priority::High:
-      note_str.insert(high_end, item_tmp2 + "\n");
+      note_str.insert(high_end, normalized_item + "\n");
       break;
     case Priority::Medium:
-      note_str.insert(medium_end, item_tmp2 + "\n");
+      note_str.insert(medium_end, normalized_item + "\n");
       break;
     case Priority::Low:
-      note_str.insert(low_end, item_tmp2 + "\n");
+      note_str.insert(low_end, normalized_item + "\n");
       break;
     case Priority::Invalid:
       app_log("Invalid priority for line: \"" + item.line + "\" in note: \"" + note.get_path() + "\"");

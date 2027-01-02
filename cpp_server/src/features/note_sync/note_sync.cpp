@@ -44,6 +44,11 @@ void sync_note_changes() {
     return;
   }
 
+  if (!is_socket_working()) {
+    app_log("Socket is not working. Cannot sync note changes.");
+    return;
+  }
+
   try {
     const json changes = json::parse(changes_str);
     for (const auto &entry : changes) {
